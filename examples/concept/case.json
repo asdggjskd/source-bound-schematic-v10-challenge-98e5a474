@@ -1,0 +1,14 @@
+{
+  "case_id": "example-concept",
+  "output_contract": {
+    "editable_source": {"type": "string"},
+    "exports": {"type": "array"},
+    "evidence": {"type": "array"},
+    "verification": {"type": "array"},
+    "case_status": {"type": "string"},
+    "change_log": {"type": "array"},
+    "missing_information": {"type": "array"},
+    "uncertainty": {"type": "array"}
+  },
+  "materials": [{"path": "source.md"}]
+}

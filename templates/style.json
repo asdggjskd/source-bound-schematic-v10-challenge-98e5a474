@@ -1,0 +1,16 @@
+{
+  "canvas": {"width": 1400, "height": 900, "margin": 48, "title_height": 82, "legend_height": 94},
+  "colors": {
+    "background": "#FFFFFF", "ink": "#172033", "muted": "#5D6B82", "grid": "#D7DEE8",
+    "activate": "#23856D", "inhibit": "#C44E52", "bind": "#3973AC", "modify": "#C47F17",
+    "transport": "#148A9C", "contain": "#6C7585", "sequence": "#5254A3"
+  },
+  "node_colors": {
+    "gene": "#E9E7F8", "protein": "#E5F1FA", "complex": "#F2E8FA", "cell": "#E4F3EA",
+    "compartment": "#F1F3F6", "process": "#E7F4F1", "metabolite": "#FFF2D9",
+    "sample": "#F8ECE7", "data": "#EAF0F7", "default": "#F1F4F8"
+  },
+  "palette": ["#3973AC", "#C44E52", "#23856D", "#C47F17", "#7B62A3", "#148A9C", "#8C6D46", "#66788A"],
+  "font": {"node_size": 17, "label_size": 13, "tick_size": 12, "title_size": 26},
+  "export": {"dpi": 200}
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Standard result envelope; organizer output_contract fields are additionally mirrored at the root",
+  "type": "object",
+  "required": ["case_id", "parse", "case_status", "artifact", "evidence", "verification", "change_log", "missing_information", "uncertainty"],
+  "properties": {
+    "case_id": {"type": "string"},
+    "parse": {"type": "object", "properties": {"status": {"enum": ["ok", "partial", "failed"]}, "notes": {"type": "array"}}},
+    "case_status": {"enum": ["complete", "incomplete", "blocked", "failed"]},
+    "artifact": {"type": "object", "properties": {"editable_source": {"type": "string"}, "exports": {"type": "array", "items": {"type": "string"}}, "preview": {"type": "string"}}},
+    "evidence": {"type": "array", "items": {"type": "object", "required": ["claim", "source", "quote", "element_id"]}},
+    "verification": {"type": "array", "items": {"type": "object", "required": ["check", "result", "detail"]}},
+    "change_log": {"type": "array"}, "missing_information": {"type": "array"}, "uncertainty": {"type": "array"},
+    "visual_review": {"type": "array"}, "source_versions": {"type": "array"}, "data_map": {"type": "array"}, "export_attempts": {"type": "array"},
+    "contract_compliance": {"type": "array"}
+  }
+}

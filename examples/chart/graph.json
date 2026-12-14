@@ -1,0 +1,35 @@
+{
+  "kind": "chart",
+  "title": "Synthetic source values (example)",
+  "canvas": {"width": 1200, "height": 800},
+  "chart": {
+    "type": "bar",
+    "x_label": "Group",
+    "y_label": "Signal",
+    "y_unit": "a.u.",
+    "x_evidence": {"source": "task.md", "paragraph": 3, "quote": "The x-axis shows Group and the y-axis shows Signal (a.u.)."},
+    "y_evidence": {"source": "task.md", "paragraph": 3, "quote": "The x-axis shows Group and the y-axis shows Signal (a.u.)."}
+  },
+  "series": [
+    {
+      "id": "signal",
+      "name": "Synthetic signal",
+      "color": "#3973AC",
+      "evidence": {"source": "task.md", "paragraph": 4, "quote": "The legend series is Synthetic signal."},
+      "rows": [
+        {"x": "Control", "y": 10.0, "err": 0.8, "n": 3, "evidence": {
+          "x": {"source": "data.csv", "row": 2, "field": "group", "quote": "Control"},
+          "y": {"source": "data.csv", "row": 2, "field": "value", "quote": "10.0"},
+          "err": {"source": "data.csv", "row": 2, "field": "error", "quote": "0.8"},
+          "n": {"source": "data.csv", "row": 2, "field": "n", "quote": "3"}
+        }},
+        {"x": "Treated", "y": 14.0, "err": 1.1, "n": 3, "evidence": {
+          "x": {"source": "data.csv", "row": 3, "field": "group", "quote": "Treated"},
+          "y": {"source": "data.csv", "row": 3, "field": "value", "quote": "14.0"},
+          "err": {"source": "data.csv", "row": 3, "field": "error", "quote": "1.1"},
+          "n": {"source": "data.csv", "row": 3, "field": "n", "quote": "3"}
+        }}
+      ]
+    }
+  ]
+}

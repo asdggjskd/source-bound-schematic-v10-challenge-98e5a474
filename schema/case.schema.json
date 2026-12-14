@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Runtime case input (permissive envelope)",
+  "type": "object",
+  "required": ["case_id", "output_contract"],
+  "properties": {
+    "case_id": {"type": ["string", "number"]},
+    "output_contract": {
+      "description": "Original organizer-defined output fields; mirror every field at the result root.",
+      "type": ["object", "array", "string"]
+    },
+    "materials": {"description": "Organizer-provided source paths or inline source text."}
+  }
+}

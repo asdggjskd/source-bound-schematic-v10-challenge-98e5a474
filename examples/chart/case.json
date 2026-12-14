@@ -1,0 +1,14 @@
+{
+  "case_id": "example-chart",
+  "output_contract": {
+    "editable_source": {"type": "string"},
+    "exports": {"type": "array"},
+    "evidence": {"type": "array"},
+    "verification": {"type": "array"},
+    "case_status": {"type": "string"},
+    "data_map": {"type": "array"},
+    "missing_information": {"type": "array"},
+    "uncertainty": {"type": "array"}
+  },
+  "materials": [{"path": "data.csv"}]
+}

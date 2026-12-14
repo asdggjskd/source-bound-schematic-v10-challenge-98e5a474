@@ -1,0 +1,20 @@
+{
+  "kind": "mechanism",
+  "title": "Synthetic source-bound relationships (example)",
+  "language": "en",
+  "canvas": {"width": 1400, "height": 800},
+  "nodes": [
+    {"id": "kinaseA", "label": "Kinase A", "type": "protein", "rank": 0, "evidence": {"source": "source.md", "paragraph": 3, "quote": "Kinase A activates Protein B."}},
+    {"id": "proteinB", "label": "Protein B", "type": "protein", "rank": 1, "evidence": {"source": "source.md", "paragraph": 3, "quote": "Kinase A activates Protein B."}},
+    {"id": "proteinC", "label": "Protein C", "type": "protein", "rank": 2, "evidence": {"source": "source.md", "paragraph": 3, "quote": "Protein B inhibits Protein C."}},
+    {"id": "proteinD", "label": "Protein D", "type": "protein", "rank": 3, "evidence": {"source": "source.md", "paragraph": 3, "quote": "Protein C binds Protein D."}},
+    {"id": "metaboliteE", "label": "Metabolite E", "type": "metabolite", "rank": 4, "evidence": {"source": "source.md", "paragraph": 3, "quote": "Protein D transports Metabolite E."}}
+  ],
+  "edges": [
+    {"id": "activation", "src": "kinaseA", "dst": "proteinB", "kind": "activate", "direction": "forward", "evidence": {"source": "source.md", "paragraph": 3, "quote": "Kinase A activates Protein B."}},
+    {"id": "inhibition", "src": "proteinB", "dst": "proteinC", "kind": "inhibit", "direction": "forward", "evidence": {"source": "source.md", "paragraph": 3, "quote": "Protein B inhibits Protein C."}},
+    {"id": "binding", "src": "proteinC", "dst": "proteinD", "kind": "bind", "direction": "bidirectional", "evidence": {"source": "source.md", "paragraph": 3, "quote": "Protein C binds Protein D."}},
+    {"id": "modification", "src": "kinaseA", "dst": "proteinB", "kind": "modify", "direction": "forward", "label": "phosphorylation", "evidence": {"source": "source.md", "paragraph": 3, "quote": "Kinase A phosphorylates Protein B."}},
+    {"id": "transport", "src": "proteinD", "dst": "metaboliteE", "kind": "transport", "direction": "forward", "evidence": {"source": "source.md", "paragraph": 3, "quote": "Protein D transports Metabolite E."}}
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "kind": "edit",
+  "edit": {
+    "source_svg": "source_svg.txt",
+    "operations": [
+      {"id": "label-edit", "op": "set_text", "target": "target-label", "value": "Edited label", "evidence": {"source": "task.md", "paragraph": 2, "quote": "Replace Old label with Edited label."}}
+    ]
+  }
+}

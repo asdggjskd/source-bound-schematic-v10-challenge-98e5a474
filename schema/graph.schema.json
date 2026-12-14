@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Source-bound scientific figure intermediate representation",
+  "type": "object",
+  "required": ["kind"],
+  "properties": {
+    "kind": {"enum": ["schematic", "mechanism", "process", "chart", "edit"]},
+    "title": {"type": "string"},
+    "language": {"type": "string", "default": "en"},
+    "target": {"type": "object", "properties": {"figure_label": {"type": "string"}, "primary_sources": {"type": "array", "items": {"type": "string"}, "minItems": 1}}},
+    "canvas": {"type": "object", "properties": {"width": {"type": "integer"}, "height": {"type": "integer"}, "margin": {"type": "number"}}},
+    "export": {"type": "object", "properties": {"dpi": {"type": "integer", "minimum": 72, "default": 200}}},
+    "font": {"type": "string"},
+    "filenames": {"type": "object"},
+    "contract_values": {"type": "object"},
+    "uncertainty": {"type": "array", "items": {"type": "string"}},
+    "visual_review": {"type": "array", "items": {"type": "object", "required": ["source", "findings"], "properties": {"source": {"type": "string"}, "page": {"type": ["integer", "string"]}, "sha256": {"type": "string"}, "regions": {"type": ["string", "array"]}, "findings": {"type": ["string", "array"]}}}},
+    "visual_observations": {"type": "array", "description": "Actual page-level observations referenced by evidence.observation; no caption quote is fabricated for figure-only relations.", "items": {"type": "object", "required": ["id", "source", "page", "type", "findings"], "properties": {"id": {"type": "string"}, "source": {"type": "string"}, "page": {"type": ["integer", "string"]}, "panel_id": {"type": "string"}, "type": {"enum": ["entity", "label", "compartment", "connector", "relationship"]}, "label": {"type": "string"}, "src": {"type": "string"}, "dst": {"type": "string"}, "kind": {"enum": ["activate", "inhibit", "bind", "modify", "transport", "contain", "sequence"]}, "direction": {"enum": ["forward", "reverse", "bidirectional"]}, "glyph": {"type": "object"}, "findings": {"type": ["string", "array"]}}}},
+    "nodes": {"type": "array", "items": {"$ref": "#/$defs/node"}},
+    "edges": {"type": "array", "items": {"$ref": "#/$defs/edge"}},
+    "zones": {"type": "array", "items": {"$ref": "#/$defs/zone"}},
+    "annotations": {"type": "array", "items": {"$ref": "#/$defs/annotation"}},
+    "layout": {"type": "object", "properties": {"orientation": {"enum": ["LR", "TB"]}, "columns": {"type": "integer", "minimum": 1}}},
+    "chart": {"$ref": "#/$defs/chart"},
+    "series": {"type": "array", "items": {"$ref": "#/$defs/series"}},
+    "panels": {"type": "array", "items": {"$ref": "#/$defs/panel"}},
+    "edit": {"$ref": "#/$defs/edit"}
+  },
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "observation": {"type": "string", "description": "Reference to one visual_observations ID; mutually exclusive with text/table quote."},
+        "source": {"type": "string"},
+        "page": {"type": ["integer", "string"]}, "paragraph": {"type": ["integer", "string"]}, "para_id": {"type": ["integer", "string"]},
+        "row": {"type": ["integer", "string"]}, "field": {"type": "string"}, "column": {"type": "string"}, "sheet": {"type": "string"},
+        "quote": {"type": "string", "description": "Complete raw cell; empty is valid only for a source-backed missing data value"}
+      },
+      "anyOf": [
+        {"required": ["observation"]},
+        {"required": ["source", "quote"], "anyOf": [{"required": ["page"]}, {"required": ["paragraph"]}, {"required": ["para_id"]}, {"required": ["row"]}]}
+      ]
+    },
+    "node": {
+      "type": "object", "required": ["id", "label", "evidence"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$"},
+        "label": {"type": "string"}, "type": {"enum": ["gene", "protein", "complex", "cell", "compartment", "process", "metabolite", "sample", "data", "default"]},
+        "rank": {"type": "integer"}, "zone": {"type": "string"}, "x": {"type": "number"}, "y": {"type": "number"}, "width": {"type": "number"}, "height": {"type": "number"},
+        "evidence": {"oneOf": [{"$ref": "#/$defs/evidence"}, {"type": "array", "items": {"$ref": "#/$defs/evidence"}}]}
+      }
+    },
+    "edge": {
+      "type": "object", "required": ["id", "src", "dst", "kind", "direction", "evidence"],
+      "properties": {
+        "id": {"type": "string"}, "src": {"type": "string"}, "dst": {"type": "string"},
+        "kind": {"enum": ["activate", "inhibit", "bind", "modify", "transport", "contain", "sequence"]},
+        "direction": {"enum": ["forward", "reverse", "bidirectional"]}, "label": {"type": "string"}, "glyph": {"type": "object"},
+        "evidence": {"oneOf": [{"$ref": "#/$defs/evidence"}, {"type": "array", "items": {"$ref": "#/$defs/evidence"}}]}
+      }
+    },
+    "zone": {"type": "object", "required": ["id", "label", "evidence"], "properties": {"id": {"type": "string"}, "label": {"type": "string"}, "kind": {"type": "string"}, "order": {"type": "integer"}, "evidence": {"$ref": "#/$defs/evidence"}}},
+    "annotation": {"type": "object", "required": ["id", "text", "evidence"], "properties": {"id": {"type": "string"}, "text": {"type": "string"}, "x": {}, "y": {}, "evidence": {"$ref": "#/$defs/evidence"}}},
+    "axis": {"type": "object", "properties": {"label": {"type": "string"}, "unit": {"type": "string"}, "min": {"type": "number"}, "max": {"type": "number"}, "ticks": {"type": "array", "items": {"type": "number"}}}},
+    "chart": {
+      "type": "object",
+      "properties": {
+        "type": {"enum": ["bar", "line", "scatter"]}, "x_scale": {"enum": ["linear", "category"]}, "x_order": {"enum": ["numeric", "source"]},
+        "x_label": {"type": "string"}, "y_label": {"type": "string"}, "x_unit": {"type": "string"}, "y_unit": {"type": "string"},
+        "x_min": {"type": "number"}, "x_max": {"type": "number"}, "y_min": {"type": "number"}, "y_max": {"type": "number"},
+        "x_ticks": {"type": "array", "items": {"type": "number"}}, "y_ticks": {"type": "array", "items": {"type": "number"}},
+        "axes": {"type": "object", "properties": {"x": {"$ref": "#/$defs/axis"}, "y": {"$ref": "#/$defs/axis"}}},
+        "x_evidence": {"$ref": "#/$defs/evidence"}, "y_evidence": {"$ref": "#/$defs/evidence"},
+        "binding": {"type": "object", "description": "Explicit wide/long source-table binding; physical rows and columns are compiled into series.rows with exact evidence."}
+      }
+    },
+    "series": {"type": "object", "required": ["id", "name", "rows", "evidence"], "properties": {"id": {"type": "string"}, "name": {"type": "string"}, "color": {"type": "string"}, "marker": {"enum": ["circle", "square", "triangle"]}, "evidence": {"$ref": "#/$defs/evidence"}, "rows": {"type": "array", "items": {"$ref": "#/$defs/dataRow"}}}},
+    "dataRow": {
+      "type": "object", "required": ["x", "y", "evidence"],
+      "properties": {
+        "x": {"type": ["string", "number"]}, "y": {"type": ["string", "number", "null"]},
+        "err": {"type": ["string", "number", "null"]}, "err_minus": {"type": ["string", "number", "null"]}, "err_plus": {"type": ["string", "number", "null"]}, "n": {"type": ["integer", "string", "null"]},
+        "evidence": {"oneOf": [{"$ref": "#/$defs/evidence"}, {"type": "object", "properties": {"x": {"$ref": "#/$defs/evidence"}, "y": {"$ref": "#/$defs/evidence"}, "err": {"$ref": "#/$defs/evidence"}, "err_minus": {"$ref": "#/$defs/evidence"}, "err_plus": {"$ref": "#/$defs/evidence"}, "n": {"$ref": "#/$defs/evidence"}}}]}
+      }
+    },
+    "panel": {"type": "object", "properties": {"id": {"type": "string"}, "label": {"type": "string"}, "title": {"type": "string"}, "evidence": {"$ref": "#/$defs/evidence"}, "layout": {"type": "object"}, "chart": {"$ref": "#/$defs/chart"}, "series": {"type": "array", "items": {"$ref": "#/$defs/series"}}, "nodes": {"type": "array", "items": {"$ref": "#/$defs/node"}}, "edges": {"type": "array", "items": {"$ref": "#/$defs/edge"}}, "zones": {"type": "array", "items": {"$ref": "#/$defs/zone"}}, "annotations": {"type": "array", "items": {"$ref": "#/$defs/annotation"}}}},
+    "operation": {"type": "object", "required": ["id", "op", "target", "evidence"], "properties": {"id": {"type": "string"}, "op": {"enum": ["set_text", "set_attribute", "set_style", "move", "remove"]}, "target": {"type": "string"}, "value": {}, "name": {"type": "string"}, "attributes": {"type": "object"}, "whole_text": {"type": "boolean"}, "dx": {"type": "number"}, "dy": {"type": "number"}, "evidence": {"$ref": "#/$defs/evidence"}}},
+    "edit": {"type": "object", "required": ["source_svg", "operations"], "properties": {"source_svg": {"type": "string"}, "operations": {"type": "array", "items": {"$ref": "#/$defs/operation"}}}}
+  }
+}
